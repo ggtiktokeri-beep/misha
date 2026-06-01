@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эксклюзивное поздравление для Михаила</title>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at center, #2a0845, #0f0c20, #05050a);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --iron: linear-gradient(135deg, #707884, #3a414c);
+            --text-main: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: #05050a;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Анимированный огненный фон (преисподняя) */
+        .fire-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #000000, #150000, #4a0000, #ff3300, #ffaa00);
+            background-size: 100% 300%;
+            animation: fireAnimation 4s ease infinite;
+            z-index: 1;
+            transition: opacity 2s ease-in-out;
+        }
+
+        @keyframes fireAnimation {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* Эффект искр */
+        .spark {
+            position: absolute;
+            bottom: -20px;
+            background: #ffaa00;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            animation: rise 3s infinite linear;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(0); opacity: 0; }
+        }
+
+        /* Праздничные частицы после "Да" */
+        .particle {
+            position: fixed;
+            top: -20px;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Главная карточка */
+        .card {
+            background: rgba(10, 5, 20, 0.9);
+            backdrop-filter: blur(20px);
+            border: 3px double var(--gold);
+            padding: 45px 35px;
+            border-radius: 4px;
+            box-shadow: 0 0 50px rgba(255, 68, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
+            text-align: center;
+            max-width: 630px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+            transition: box-shadow 2s ease;
+        }
+
+        .card::before, .card::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--gold);
+        }
+        .card::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .card::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 5px;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 35px;
+            font-weight: bold;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        /* Контейнер кнопок */
+        .btn-zone {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 14px 45px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #b8860b, var(--gold));
+            color: #0f0c20;
+            border: 1px solid var(--gold-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes:hover {
+            background: #ffffff;
+            color: #b8860b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-no {
+            background: var(--iron);
+            color: #e2e8f0;
+            border: 1px solid #4a5568;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Улет кнопки "Нет" в пекло */
+        .btn-no.hell-bound {
+            animation: flyToHell 0.9s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes flyToHell {
+            0% { transform: rotate(0deg) translateY(0); }
+            15% { transform: rotate(-20deg) translateY(-15px); opacity: 1; }
+            100% { transform: rotate(-720deg) translateY(130vh); opacity: 0; }
+        }
+
+        /* Стили текста Грамоты */
+        .postcard {
+            display: none;
+            margin-top: 10px;
+            animation: showGramota 1.2s ease-out forwards;
+        }
+
+        @keyframes showGramota {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .postcard h2 {
+            color: var(--gold);
+            font-size: 2.1rem;
+            margin-top: 0;
+            letter-spacing: 2px;
+        }
+
+        .postcard p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #f1f5f9;
+        }
+
+        .highlight-girl {
+            color: #f472b6;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(244, 114, 182, 0.5);
+        }
+
+        .highlight-gleb {
+            color: var(--gold-light);
+            font-weight: bold;
+            border-bottom: 1px dashed var(--gold);
+        }
+
+        .crown-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Кнопка доната */
+        .donate-wrapper {
+            margin-top: 15px;
+            z-index: 15;
+            position: relative;
+        }
+
+        .btn-donate {
+            background: transparent;
+            border: 1px solid rgba(214, 175, 55, 0.4);
+            color: #a0aec0;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-donate:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(214, 175, 55, 0.15);
+            transform: scale(1.02);
+        }
+
+        /* ПОЛНОЭКРАННЫЙ ИНТЕРАКТИВНЫЙ ЭКРАН */
+        .fullscreen-joke {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000000;
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-joke.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Текстовый блок по центру */
+        .center-content-wrapper {
+            text-align: center;
+            z-index: 1010;
+            font-family: sans-serif;
+            max-width: 80%;
+            pointer-events: none;
+        }
+
+        .joke-text-center {
+            font-size: 2rem;
+            color: #ef4444;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+            margin-bottom: 15px;
+        }
+
+        /* Статичное ФИО Глеба, без вращения */
+        .static-name {
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(214, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            padding: 6px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(214, 175, 55, 0.2);
+        }
+
+        /* Вращающаяся орбита для номеров карт */
+        .orbit-container {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotateOrbit 10s linear infinite;
+            z-index: 1005;
+            pointer-events: none;
+        }
+
+        @keyframes rotateOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Стили цельных номеров карт */
+        .flying-card-number {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--gold);
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid var(--gold);
+            padding: 10px 20px;
+            border-radius: 6px;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(214, 175, 55, 0.8);
+            box-shadow: 0 0 20px rgba(214, 175, 55, 0.4);
+        }
+
+        /* Распределяем 4 одинаковых номера по краям орбиты */
+        .num-1 { top: 0; transform: translateY(-50%); }
+        .num-2 { right: 0; transform: translateX(50%) rotate(90deg); }
+        .num-3 { bottom: 0; transform: translateY(50%) rotate(180deg); }
+        .num-4 { left: 0; transform: translateX(-50%) rotate(-90deg); }
+
+        .close-joke {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ffffff;
+            font-size: 3rem;
+            cursor: pointer;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            user-select: none;
+            z-index: 1020;
+        }
+        .close-joke:hover { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Анимированное пекло -->
+    <div class="fire-bg" id="fireBg"></div>
+    <div id="sparksContainer"></div>
+
+    <div class="card" id="mainCard">
+        <!-- Первоначальный блок -->
+        <div id="quizBlock">
+            <h1>Привет, Миша!</h1>
+            <p class="subtitle">Я решил сделать для тебя программу.</p>
+            <div class="divider"></div>
+            <p class="question">Желаешь взглянуть на содержимое?</p>
+
+            <div class="btn-zone">
+                <button class="btn btn-yes" onclick="openPostcard()">Да</button>
+                <button class="btn btn-no" id="noBtn" onclick="sendToHell()">Нет</button>
+            </div>
+        </div>
+
+        <!-- Поздравительная Грамота Уважения -->
+        <div class="postcard" id="prestigePostcard">
+            <div class="crown-icon">👑</div>
+            <h2>ГРАМОТА ВЫСШЕГО УВАЖЕНИЯ</h2>
+            <div class="divider"></div>
+            <p><strong>Михаил, данный документ создан в знак особого почета!</strong></p>
+            <p>Прими это монументальное, железобетонное мужское уважение <span class="highlight-gleb">от Глеба</span>. Ты ежедневно доказываешь, что являешься человеком чести, непоколебимого характера и мощного внутреннего стержня.</p>
+            <p>Твой статус и истинно мужская харизма официально подтверждают: такой человек имеет полное право и способен на высшем уровне ухаживать за прекрасной <span class="highlight-girl">Анджеликой</span>!</p>
+            <p>Глеб крепко жмет тебе руку и желает всегда оставаться победителем по жизни. Ты лучший, бро! 🤝🔥</p>
+        </div>
+
+        <!-- Переименованная кнопка Доната -->
+        <div class="donate-wrapper">
+            <button class="btn-donate" onclick="toggleJoke(true)">Донат</button>
+        </div>
+    </div>
+
+    <!-- ПОЛНОЭКРАННЫЙ ИНТЕРАКТИВНЫЙ ЭКРАН -->
+    <div class="fullscreen-joke" id="jokeScreen">
+        <span class="close-joke" onclick="toggleJoke(false)">&times;</span>
+        
+        <!-- Зафиксированный текст и ФИО по центру -->
+        <div class="center-content-wrapper">
+            <div class="joke-text-center">Здесь прикол должен быть, но фото не пропускает((</div>
+            <div class="static-name">Глеб Б.</div>
+        </div>
+
+        <!-- Крутящаяся орбита из 4 цельных номеров -->
+        <div class="orbit-container">
+            <div class="flying-card-number num-1">7702 1543 947</div>
+            <div class="flying-card-number num-2">7702 1543 947</div>
+            <div class="flying-card-number num-3">7702 1543 947</div>
+            <div class="flying-card-number num-4">7702 1543 947</div>
+        </div>
+    </div>
+
+    <script>
+        // Генерация искр для огненного фона
+        const sparksContainer = document.getElementById('sparksContainer');
+        for (let i = 0; i < 30; i++) {
+            let spark = document.createElement('div');
+            spark.classList.add('spark');
+            spark.style.left = Math.random() * 100 + 'vw';
+            spark.style.width = spark.style.height = Math.random() * 5 + 3 + 'px';
+            spark.style.animationDelay = Math.random() * 3 + 's';
+            spark.style.animationDuration = Math.random() * 2 + 2 + 's';
+            sparksContainer.appendChild(spark);
+        }
+
+        // Кнопка "Нет" ломается и летит в бездну
+        function sendToHell() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.classList.add('hell-bound');
+        }
+
+        // Кнопка "Да" — тушим пожар, открываем грамоту
+        function openPostcard() {
+            const fire = document.getElementById('fireBg');
+            fire.style.opacity = '0';
+            sparksContainer.style.opacity = '0';
+            
+            const card = document.getElementById('mainCard');
+            card.style.background = 'var(--bg-gradient)';
+            card.style.boxShadow = '0 0 40px rgba(212, 175, 55, 0.25), inset 0 0 30px rgba(0,0,0,0.9)';
+
+            document.getElementById('quizBlock').style.display = 'none';
+            document.getElementById('prestigePostcard').style.display = 'block';
+            
+            celebrationEffects();
+        }
+
+        // Включение/выключение полноэкранного прикола
+        function toggleJoke(show) {
+            const jokeScreen = document.getElementById('jokeScreen');
+            if (show) {
+                jokeScreen.classList.add('show');
+            } else {
+                jokeScreen.classList.remove('show');
+            }
+        }
+
+        // Салют из корон и золота
+        function celebrationEffects() {
+            const elements = ['👑', '✨', '❤️', '🎉', '🌟', '⚜️'];
+            const colors = ['#d4af37', '#f3e5ab', '#f472b6', '#ffffff'];
+            
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                if (Math.random() > 0.4) {
+                    particle.innerText = elements[Math.floor(Math.random() * elements.length)];
+                    particle.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                } else {
+                    particle.style.width = particle.style.height = (Math.random() * 8 + 5) + 'px';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.borderRadius = '50%';
+                }
+
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 2.5 + 1.5) + 's';
+                particle.style.opacity = Math.random() * 0.9 + 0.1;
+                
+                document.body.appendChild(particle);
+                setTimeout(() => { particle.remove(); }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
